@@ -179,7 +179,7 @@ Pluggable AI integrations:
 
 ## 🤝 Contributing
 
-We welcome contributions! Please see our [Contributing Guide](../CONTRIBUTING.md) for details on:
+We welcome contributions! Please see our [Contributing Guide](../blob/master/CONTRIBUTING.md) for details on:
 - Code standards and guidelines
 - Testing requirements
 - Pull request process
@@ -187,7 +187,7 @@ We welcome contributions! Please see our [Contributing Guide](../CONTRIBUTING.md
 
 ## 📄 License
 
-This package is open-sourced software licensed under the [MIT License](../LICENSE.md).
+This package is open-sourced software licensed under the [MIT License](../blob/master/LICENSE.md).
 
 ## 🆘 Support
 
