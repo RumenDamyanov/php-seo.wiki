@@ -1442,8 +1442,8 @@ Create `templates/blog/show.html.twig`:
 
 ## Next Steps
 
-- **[Configuration Guide](Configuration.md)** - Detailed configuration options
-- **[AI Integration](AI-Integration.md)** - Setup AI providers for automated SEO
-- **[Performance Optimization](Performance-Optimization.md)** - Optimize for production
-- **[Laravel Examples](Laravel-Examples.md)** - Laravel framework integration
-- **[Plain PHP Examples](Plain-PHP-Examples.md)** - Framework-agnostic usage
+- **[Configuration Guide](Configuration)** - Detailed configuration options
+- **[AI Integration](AI-Integration)** - Setup AI providers for automated SEO
+- **[Performance Optimization](Performance-Optimization)** - Optimize for production
+- **[Laravel Examples](Laravel-Examples)** - Laravel framework integration
+- **[Plain PHP Examples](Plain-PHP-Examples)** - Framework-agnostic usage
