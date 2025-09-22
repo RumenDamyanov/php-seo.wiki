@@ -1134,7 +1134,7 @@ Schema::table('articles', function (Blueprint $table) {
 
 ## Next Steps
 
-- **[Configuration Guide](Configuration.md)** - Advanced configuration options
-- **[AI Integration](AI-Integration.md)** - Setup AI providers
-- **[Performance Optimization](Performance-Optimization.md)** - Optimize for production
-- **[Troubleshooting](Troubleshooting.md)** - Common issues and solutions
+- **[Configuration Guide](Configuration)** - Advanced configuration options
+- **[AI Integration](AI-Integration)** - Setup AI providers
+- **[Performance Optimization](Performance-Optimization)** - Optimize for production
+- **[Troubleshooting](Troubleshooting)** - Common issues and solutions
