@@ -1,723 +1,867 @@
-# Basic Examples
+# Best Practices
 
-This guide provides simple, easy-to-follow examples to help you get started with the PHP-SEO package quickly. Perfect for beginners or when you need a quick reference.
+Essential SEO best practices and guidelines when using the PHP-SEO package to ensure optimal search engine optimization results.
 
-## Installation
+## Content Optimization
 
-Install the package using Composer:
-
-```bash
-composer require rumenx/php-seo
-```
-
-## Quick Start (5 Minutes)
-
-### Basic Setup
+### Title Tag Best Practices
 
 ```php
-<?php
-
-require_once 'vendor/autoload.php';
-
-use Rumenx\PhpSeo\Config\SeoConfig;
 use Rumenx\PhpSeo\SeoManager;
 
-// 1. Create configuration (no AI for simplicity)
-$config = new SeoConfig([
-    'ai' => ['enabled' => false],
-    'cache' => ['enabled' => false],
-]);
-
-// 2. Create SEO manager
-$seoManager = new SeoManager($config);
-
-// 3. Your HTML content
-$content = '
-    <h1>How to Bake the Perfect Chocolate Chip Cookies</h1>
-    <p>Learn the secrets to making delicious, chewy chocolate chip cookies that everyone will love.</p>
-    <h2>Ingredients</h2>
-    <p>You will need flour, butter, sugar, eggs, and chocolate chips.</p>
-    <h2>Instructions</h2>
-    <p>Mix ingredients, form dough, and bake for 12 minutes at 350°F.</p>
-';
-
-// 4. Analyze content
-$analysis = $seoManager->analyze($content);
-
-// 5. Generate SEO elements
-$title = $seoManager->generateTitle($analysis);
-$description = $seoManager->generateDescription($analysis);
-$keywords = $seoManager->generateKeywords($analysis);
-
-// 6. Display results
-echo "Title: " . $title . "\n";
-echo "Description: " . $description . "\n";
-echo "Keywords: " . implode(', ', $keywords) . "\n";
-```
-
-**Output:**
-```
-Title: How to Bake the Perfect Chocolate Chip Cookies
-Description: Learn the secrets to making delicious, chewy chocolate chip cookies that everyone will love. Get the best ingredients and baking instructions.
-Keywords: chocolate chip cookies, baking, recipe, ingredients, instructions
-```
-
-### Using Generated SEO in HTML
-
-```php
-<?php
-
-// Generate SEO data (same as above)
-$title = $seoManager->generateTitle($analysis);
-$description = $seoManager->generateDescription($analysis);
-$keywords = $seoManager->generateKeywords($analysis);
-
-// Create complete HTML page
-$html = "<!DOCTYPE html>
-<html lang=\"en\">
-<head>
-    <meta charset=\"UTF-8\">
-    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
-    <title>{$title}</title>
-    <meta name=\"description\" content=\"{$description}\">
-    <meta name=\"keywords\" content=\"" . implode(', ', $keywords) . "\">
-</head>
-<body>
-    {$content}
-</body>
-</html>";
-
-echo $html;
-```
-
-## Content Analysis Examples
-
-### Analyzing Blog Posts
-
-```php
-<?php
-
-$blogPost = '
-    <h1>10 Essential Tips for Remote Work Success</h1>
-    <p>Working from home can be challenging. Here are proven strategies to stay productive and maintain work-life balance.</p>
-    
-    <h2>Create a Dedicated Workspace</h2>
-    <p>Having a specific area for work helps separate professional and personal life.</p>
-    
-    <h2>Establish a Routine</h2>
-    <p>Consistent daily schedules improve focus and productivity.</p>
-    
-    <h2>Use the Right Tools</h2>
-    <p>Communication platforms and project management tools are essential for remote teams.</p>
-    
-    <img src="remote-work.jpg" alt="Person working from home office">
-    
-    <h2>Stay Connected</h2>
-    <p>Regular video calls help maintain team relationships and collaboration.</p>
-';
-
-$analysis = $seoManager->analyze($blogPost);
-
-echo "Analysis Results:\n";
-echo "Word Count: " . $analysis['word_count'] . "\n";
-echo "Reading Time: " . $analysis['reading_time'] . " minutes\n";
-echo "Number of Headings: " . count($analysis['headings']) . "\n";
-echo "Images: " . $analysis['images']['total'] . "\n";
-echo "SEO Score: " . $analysis['seo_score'] . "/100\n";
-
-// Show heading structure
-echo "\nHeading Structure:\n";
-foreach ($analysis['headings'] as $heading) {
-    echo str_repeat('  ', $heading['level'] - 1) . "H{$heading['level']}: {$heading['text']}\n";
-}
-```
-
-**Output:**
-```
-Analysis Results:
-Word Count: 87
-Reading Time: 1 minutes
-Number of Headings: 5
-Images: 1
-SEO Score: 75/100
-
-Heading Structure:
-H1: 10 Essential Tips for Remote Work Success
-  H2: Create a Dedicated Workspace
-  H2: Establish a Routine
-  H2: Use the Right Tools
-  H2: Stay Connected
-```
-
-### Analyzing Product Pages
-
-```php
-<?php
-
-$productPage = '
-    <h1>Professional Wireless Headphones - Model XH-2000</h1>
-    <p>Experience premium sound quality with our flagship wireless headphones featuring active noise cancellation and 30-hour battery life.</p>
-    
-    <h2>Key Features</h2>
-    <ul>
-        <li>Active noise cancellation technology</li>
-        <li>30-hour battery life</li>
-        <li>Premium leather ear cushions</li>
-        <li>Bluetooth 5.0 connectivity</li>
-        <li>Quick charge: 5 minutes = 2 hours playback</li>
-    </ul>
-    
-    <h2>Technical Specifications</h2>
-    <p>Driver size: 40mm | Frequency response: 20Hz-20kHz | Weight: 250g</p>
-    
-    <h2>What\'s in the Box</h2>
-    <p>Headphones, carrying case, USB-C charging cable, 3.5mm audio cable, quick start guide.</p>
-    
-    <h2>Customer Reviews</h2>
-    <p>Rated 4.8/5 stars by over 2,000 customers. "Best headphones I\'ve ever owned!" - Sarah M.</p>
-';
-
-$analysis = $seoManager->analyze($productPage);
-
-// Generate product-specific SEO
-$title = $seoManager->generateTitle($analysis, [
-    'max_length' => 60,
-    'include_brand' => true,
-    'brand_name' => 'AudioPro',
-]);
-
-$description = $seoManager->generateDescription($analysis, [
-    'max_length' => 160,
-    'style' => 'benefit-focused',
-    'call_to_action' => true,
-]);
-
-echo "Product SEO:\n";
-echo "Title: {$title}\n";
-echo "Description: {$description}\n";
-```
-
-**Output:**
-```
-Product SEO:
-Title: Professional Wireless Headphones XH-2000 - AudioPro
-Description: Experience premium sound with XH-2000 wireless headphones. Active noise cancellation, 30-hour battery, Bluetooth 5.0. Order now for superior audio quality!
-```
-
-## SEO Generation Options
-
-### Customizing Title Generation
-
-```php
-<?php
-
-$content = '<h1>Best Pizza Recipes for Home Cooking</h1><p>Master the art of homemade pizza with these delicious and easy recipes.</p>';
-$analysis = $seoManager->analyze($content);
-
-// Different title styles
-$basicTitle = $seoManager->generateTitle($analysis);
-echo "Basic: {$basicTitle}\n";
-
-$shortTitle = $seoManager->generateTitle($analysis, ['max_length' => 40]);
-echo "Short: {$shortTitle}\n";
-
-$brandedTitle = $seoManager->generateTitle($analysis, [
-    'max_length' => 60,
-    'include_brand' => true,
-    'brand_name' => 'FoodieHub',
-]);
-echo "Branded: {$brandedTitle}\n";
-
-// Multiple variations
-$variations = $seoManager->generateTitleVariations($analysis, ['count' => 3]);
-echo "\nVariations:\n";
-foreach ($variations as $i => $title) {
-    echo ($i + 1) . ". {$title}\n";
-}
-```
-
-**Output:**
-```
-Basic: Best Pizza Recipes for Home Cooking
-Short: Best Pizza Recipes for Home
-Branded: Best Pizza Recipes for Home Cooking - FoodieHub
-
-Variations:
-1. Best Pizza Recipes for Home Cooking
-2. Homemade Pizza: Best Recipes for Home Cooking
-3. Master Home Pizza Cooking with Best Recipes
-```
-
-### Customizing Description Generation
-
-```php
-<?php
-
-$analysis = $seoManager->analyze($content);
-
-// Different description styles
-$basic = $seoManager->generateDescription($analysis);
-echo "Basic: {$basic}\n\n";
-
-$withCTA = $seoManager->generateDescription($analysis, [
-    'call_to_action' => true,
-]);
-echo "With CTA: {$withCTA}\n\n";
-
-$benefitFocused = $seoManager->generateDescription($analysis, [
-    'style' => 'benefit-focused',
-    'max_length' => 140,
-]);
-echo "Benefit-focused: {$benefitFocused}\n\n";
-
-$question = $seoManager->generateDescription($analysis, [
-    'style' => 'question',
-]);
-echo "Question style: {$question}\n";
-```
-
-### Keyword Generation Options
-
-```php
-<?php
-
-$analysis = $seoManager->analyze($content);
-
-// Basic keywords
-$basic = $seoManager->generateKeywords($analysis);
-echo "Basic keywords: " . implode(', ', $basic) . "\n\n";
-
-// Long-tail focus
-$longTail = $seoManager->generateKeywords($analysis, [
-    'focus' => 'long-tail',
-    'max_keywords' => 15,
-]);
-echo "Long-tail: " . implode(', ', $longTail) . "\n\n";
-
-// Short-tail focus
-$shortTail = $seoManager->generateKeywords($analysis, [
-    'focus' => 'short-tail',
-    'max_keywords' => 8,
-]);
-echo "Short-tail: " . implode(', ', $shortTail) . "\n";
-```
-
-## Simple Website Integration
-
-### Basic Blog System
-
-```php
-<?php
-
-class SimpleBlog
+class TitleOptimizer
 {
-    private $seoManager;
-    private $posts = [];
-
-    public function __construct($seoManager)
+    private const MAX_TITLE_LENGTH = 60;
+    private const MIN_TITLE_LENGTH = 30;
+    
+    public function optimizeTitle(string $title, array $context = []): string
     {
-        $this->seoManager = $seoManager;
+        // Remove excessive whitespace
+        $title = trim(preg_replace('/\s+/', ' ', $title));
+        
+        // Ensure proper length
+        if (strlen($title) > self::MAX_TITLE_LENGTH) {
+            $title = $this->truncateTitle($title);
+        }
+        
+        if (strlen($title) < self::MIN_TITLE_LENGTH) {
+            $title = $this->expandTitle($title, $context);
+        }
+        
+        // Add brand name if not present and space allows
+        if (!empty($context['brand']) && !str_contains($title, $context['brand'])) {
+            $brandSuffix = ' - ' . $context['brand'];
+            if (strlen($title . $brandSuffix) <= self::MAX_TITLE_LENGTH) {
+                $title .= $brandSuffix;
+            }
+        }
+        
+        return $title;
     }
-
-    public function addPost($title, $content, $slug = null)
+    
+    private function truncateTitle(string $title): string
     {
-        $slug = $slug ?: $this->createSlug($title);
+        // Try to truncate at word boundary
+        if (strlen($title) > self::MAX_TITLE_LENGTH) {
+            $truncated = substr($title, 0, self::MAX_TITLE_LENGTH - 3);
+            $lastSpace = strrpos($truncated, ' ');
+            
+            if ($lastSpace !== false && $lastSpace > self::MAX_TITLE_LENGTH * 0.7) {
+                return substr($truncated, 0, $lastSpace) . '...';
+            }
+            
+            return $truncated . '...';
+        }
         
-        // Auto-generate SEO
-        $fullContent = "<h1>{$title}</h1>" . $content;
-        $analysis = $this->seoManager->analyze($fullContent);
+        return $title;
+    }
+    
+    private function expandTitle(string $title, array $context): string
+    {
+        if (!empty($context['category'])) {
+            $expanded = $title . ' - ' . $context['category'];
+            if (strlen($expanded) >= self::MIN_TITLE_LENGTH) {
+                return $expanded;
+            }
+        }
         
-        $this->posts[$slug] = [
-            'title' => $title,
-            'content' => $content,
-            'slug' => $slug,
-            'meta_title' => $this->seoManager->generateTitle($analysis),
-            'meta_description' => $this->seoManager->generateDescription($analysis),
-            'keywords' => $this->seoManager->generateKeywords($analysis),
+        if (!empty($context['action'])) {
+            return $context['action'] . ' ' . $title;
+        }
+        
+        return $title;
+    }
+}
+```
+
+### Meta Description Optimization
+
+```php
+class DescriptionOptimizer
+{
+    private const MAX_DESCRIPTION_LENGTH = 160;
+    private const MIN_DESCRIPTION_LENGTH = 120;
+    
+    public function optimizeDescription(string $description, array $context = []): string
+    {
+        // Clean up the description
+        $description = strip_tags($description);
+        $description = trim(preg_replace('/\s+/', ' ', $description));
+        
+        // Ensure proper length
+        if (strlen($description) > self::MAX_DESCRIPTION_LENGTH) {
+            $description = $this->truncateDescription($description);
+        }
+        
+        if (strlen($description) < self::MIN_DESCRIPTION_LENGTH) {
+            $description = $this->expandDescription($description, $context);
+        }
+        
+        // Add call-to-action if space allows
+        if (!empty($context['cta']) && strlen($description) < self::MAX_DESCRIPTION_LENGTH - 20) {
+            $description .= ' ' . $context['cta'];
+        }
+        
+        return $description;
+    }
+    
+    private function truncateDescription(string $description): string
+    {
+        $truncated = substr($description, 0, self::MAX_DESCRIPTION_LENGTH - 3);
+        $lastSpace = strrpos($truncated, ' ');
+        
+        if ($lastSpace !== false && $lastSpace > self::MAX_DESCRIPTION_LENGTH * 0.8) {
+            return substr($truncated, 0, $lastSpace) . '...';
+        }
+        
+        return $truncated . '...';
+    }
+    
+    private function expandDescription(string $description, array $context): string
+    {
+        $additions = [];
+        
+        if (!empty($context['benefits'])) {
+            $additions[] = implode(', ', array_slice($context['benefits'], 0, 2));
+        }
+        
+        if (!empty($context['features'])) {
+            $additions[] = implode(', ', array_slice($context['features'], 0, 2));
+        }
+        
+        foreach ($additions as $addition) {
+            $expanded = $description . '. ' . $addition;
+            if (strlen($expanded) <= self::MAX_DESCRIPTION_LENGTH) {
+                $description = $expanded;
+                break;
+            }
+        }
+        
+        return $description;
+    }
+}
+```
+
+## Structured Data Best Practices
+
+### Schema.org Implementation
+
+```php
+class SchemaOptimizer
+{
+    public function createOptimalArticleSchema(array $article): array
+    {
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Article',
+            'headline' => $this->optimizeHeadline($article['title']),
+            'description' => $article['description'],
+            'image' => $this->optimizeImageSchema($article['image']),
+            'author' => $this->createAuthorSchema($article['author']),
+            'publisher' => $this->createPublisherSchema($article['publisher']),
+            'datePublished' => $this->formatDate($article['published_at']),
+            'dateModified' => $this->formatDate($article['updated_at'] ?? $article['published_at']),
+            'mainEntityOfPage' => [
+                '@type' => 'WebPage',
+                '@id' => $article['url']
+            ]
+        ];
+        
+        // Add optional but beneficial properties
+        if (!empty($article['word_count'])) {
+            $schema['wordCount'] = $article['word_count'];
+        }
+        
+        if (!empty($article['reading_time'])) {
+            $schema['timeRequired'] = 'PT' . $article['reading_time'] . 'M';
+        }
+        
+        if (!empty($article['section'])) {
+            $schema['articleSection'] = $article['section'];
+        }
+        
+        if (!empty($article['tags'])) {
+            $schema['keywords'] = implode(',', $article['tags']);
+        }
+        
+        return $schema;
+    }
+    
+    private function optimizeHeadline(string $headline): string
+    {
+        // Headlines should be under 110 characters for optimal display
+        if (strlen($headline) > 110) {
+            $truncated = substr($headline, 0, 107);
+            $lastSpace = strrpos($truncated, ' ');
+            return substr($truncated, 0, $lastSpace) . '...';
+        }
+        
+        return $headline;
+    }
+    
+    private function optimizeImageSchema(array $image): array
+    {
+        $imageSchema = [
+            '@type' => 'ImageObject',
+            'url' => $image['url']
+        ];
+        
+        // Add dimensions if available (required for AMP)
+        if (isset($image['width']) && isset($image['height'])) {
+            $imageSchema['width'] = $image['width'];
+            $imageSchema['height'] = $image['height'];
+        }
+        
+        // Add alt text if available
+        if (!empty($image['alt'])) {
+            $imageSchema['caption'] = $image['alt'];
+        }
+        
+        return $imageSchema;
+    }
+    
+    private function createAuthorSchema(array $author): array
+    {
+        $authorSchema = [
+            '@type' => 'Person',
+            'name' => $author['name']
+        ];
+        
+        if (!empty($author['url'])) {
+            $authorSchema['url'] = $author['url'];
+        }
+        
+        if (!empty($author['image'])) {
+            $authorSchema['image'] = $author['image'];
+        }
+        
+        if (!empty($author['job_title'])) {
+            $authorSchema['jobTitle'] = $author['job_title'];
+        }
+        
+        if (!empty($author['social_profiles'])) {
+            $authorSchema['sameAs'] = $author['social_profiles'];
+        }
+        
+        return $authorSchema;
+    }
+    
+    private function createPublisherSchema(array $publisher): array
+    {
+        return [
+            '@type' => 'Organization',
+            'name' => $publisher['name'],
+            'logo' => [
+                '@type' => 'ImageObject',
+                'url' => $publisher['logo']['url'],
+                'width' => $publisher['logo']['width'] ?? 600,
+                'height' => $publisher['logo']['height'] ?? 60
+            ],
+            'url' => $publisher['url'] ?? null
         ];
     }
-
-    public function getPost($slug)
+    
+    private function formatDate(string $date): string
     {
-        return $this->posts[$slug] ?? null;
-    }
-
-    public function renderPost($slug)
-    {
-        $post = $this->getPost($slug);
-        if (!$post) {
-            return '<h1>Post Not Found</h1>';
-        }
-
-        return "<!DOCTYPE html>
-<html>
-<head>
-    <title>{$post['meta_title']}</title>
-    <meta name=\"description\" content=\"{$post['meta_description']}\">
-    <meta name=\"keywords\" content=\"" . implode(', ', $post['keywords']) . "\">
-</head>
-<body>
-    <article>
-        <h1>{$post['title']}</h1>
-        {$post['content']}
-    </article>
-</body>
-</html>";
-    }
-
-    private function createSlug($title)
-    {
-        return strtolower(str_replace(' ', '-', preg_replace('/[^A-Za-z0-9 ]/', '', $title)));
+        // Ensure ISO 8601 format
+        $dateTime = new DateTime($date);
+        return $dateTime->format('c');
     }
 }
-
-// Usage
-$blog = new SimpleBlog($seoManager);
-
-$blog->addPost(
-    'Getting Started with PHP',
-    '<p>PHP is a powerful server-side scripting language perfect for web development.</p><p>This guide covers the basics of PHP programming.</p>'
-);
-
-echo $blog->renderPost('getting-started-with-php');
 ```
 
-### Simple Product Catalog
+## Image Optimization
+
+### SEO-Friendly Image Handling
 
 ```php
-<?php
-
-class ProductCatalog
+class ImageSeoOptimizer
 {
-    private $seoManager;
-    private $products = [];
-
-    public function __construct($seoManager)
+    public function optimizeImageForSeo(array $image, array $context = []): array
     {
-        $this->seoManager = $seoManager;
-    }
-
-    public function addProduct($name, $description, $price, $sku)
-    {
-        $content = "<h1>{$name}</h1><p>{$description}</p><p>Price: \${$price}</p>";
-        $analysis = $this->seoManager->analyze($content);
-        
-        $this->products[$sku] = [
-            'name' => $name,
-            'description' => $description,
-            'price' => $price,
-            'sku' => $sku,
-            'meta_title' => $this->seoManager->generateTitle($analysis, [
-                'include_brand' => true,
-                'brand_name' => 'TechStore',
-            ]),
-            'meta_description' => $this->seoManager->generateDescription($analysis, [
-                'call_to_action' => true,
-            ]),
+        return [
+            'src' => $image['src'],
+            'alt' => $this->optimizeAltText($image['alt'] ?? '', $context),
+            'title' => $this->optimizeImageTitle($image['title'] ?? '', $context),
+            'width' => $image['width'] ?? null,
+            'height' => $image['height'] ?? null,
+            'loading' => $this->determineLoadingStrategy($context),
+            'srcset' => $this->generateSrcset($image),
+            'sizes' => $this->generateSizes($context)
         ];
     }
-
-    public function renderProduct($sku)
+    
+    private function optimizeAltText(string $alt, array $context): string
     {
-        $product = $this->products[$sku] ?? null;
-        if (!$product) {
-            return '<h1>Product Not Found</h1>';
+        if (empty($alt)) {
+            // Generate alt text from context
+            $alt = $this->generateAltFromContext($context);
         }
-
-        return "<!DOCTYPE html>
-<html>
-<head>
-    <title>{$product['meta_title']}</title>
-    <meta name=\"description\" content=\"{$product['meta_description']}\">
+        
+        // Clean and optimize alt text
+        $alt = trim($alt);
+        $alt = preg_replace('/\s+/', ' ', $alt);
+        
+        // Keep alt text under 125 characters
+        if (strlen($alt) > 125) {
+            $alt = substr($alt, 0, 122) . '...';
+        }
+        
+        // Remove redundant phrases
+        $redundantPhrases = ['image of', 'picture of', 'photo of'];
+        foreach ($redundantPhrases as $phrase) {
+            $alt = preg_replace('/^' . preg_quote($phrase, '/') . '\s*/i', '', $alt);
+        }
+        
+        return $alt;
+    }
     
-    <!-- Product Schema -->
-    <script type=\"application/ld+json\">
+    private function generateAltFromContext(array $context): string
     {
-        \"@context\": \"https://schema.org\",
-        \"@type\": \"Product\",
-        \"name\": \"{$product['name']}\",
-        \"description\": \"{$product['description']}\",
-        \"sku\": \"{$product['sku']}\",
-        \"offers\": {
-            \"@type\": \"Offer\",
-            \"price\": \"{$product['price']}\",
-            \"priceCurrency\": \"USD\"
+        $altParts = [];
+        
+        if (!empty($context['product_name'])) {
+            $altParts[] = $context['product_name'];
+        }
+        
+        if (!empty($context['brand'])) {
+            $altParts[] = $context['brand'];
+        }
+        
+        if (!empty($context['category'])) {
+            $altParts[] = $context['category'];
+        }
+        
+        if (!empty($context['color'])) {
+            $altParts[] = $context['color'];
+        }
+        
+        return implode(' ', $altParts);
+    }
+    
+    private function optimizeImageTitle(string $title, array $context): string
+    {
+        if (empty($title) && !empty($context['page_title'])) {
+            return $context['page_title'];
+        }
+        
+        return $title;
+    }
+    
+    private function determineLoadingStrategy(array $context): string
+    {
+        // Use eager loading for above-the-fold images
+        if (!empty($context['above_fold']) && $context['above_fold']) {
+            return 'eager';
+        }
+        
+        return 'lazy';
+    }
+    
+    private function generateSrcset(array $image): string
+    {
+        if (empty($image['variants'])) {
+            return '';
+        }
+        
+        $srcsetParts = [];
+        foreach ($image['variants'] as $variant) {
+            $srcsetParts[] = $variant['url'] . ' ' . $variant['width'] . 'w';
+        }
+        
+        return implode(', ', $srcsetParts);
+    }
+    
+    private function generateSizes(array $context): string
+    {
+        // Default responsive sizes
+        $sizes = [
+            '(max-width: 320px) 280px',
+            '(max-width: 480px) 440px',
+            '(max-width: 768px) 728px',
+            '(max-width: 1024px) 984px',
+            '1200px'
+        ];
+        
+        // Customize based on context
+        if (!empty($context['layout']) && $context['layout'] === 'sidebar') {
+            $sizes = [
+                '(max-width: 768px) 100vw',
+                '(max-width: 1024px) 66vw',
+                '600px'
+            ];
+        }
+        
+        return implode(', ', $sizes);
+    }
+}
+```
+
+## URL and Navigation Optimization
+
+### SEO-Friendly URL Structure
+
+```php
+class UrlOptimizer
+{
+    public function optimizeUrl(string $title, array $context = []): string
+    {
+        // Basic slug generation
+        $slug = $this->createSlug($title);
+        
+        // Add category prefix if beneficial
+        if (!empty($context['category']) && $this->shouldIncludeCategory($context)) {
+            $categorySlug = $this->createSlug($context['category']);
+            $slug = $categorySlug . '/' . $slug;
+        }
+        
+        // Add date prefix for time-sensitive content
+        if (!empty($context['date']) && $this->shouldIncludeDate($context)) {
+            $datePrefix = date('Y/m', strtotime($context['date']));
+            $slug = $datePrefix . '/' . $slug;
+        }
+        
+        return $slug;
+    }
+    
+    private function createSlug(string $text): string
+    {
+        // Convert to lowercase
+        $slug = strtolower($text);
+        
+        // Remove special characters
+        $slug = preg_replace('/[^a-z0-9\s-]/', '', $slug);
+        
+        // Replace spaces and multiple hyphens with single hyphen
+        $slug = preg_replace('/[\s-]+/', '-', $slug);
+        
+        // Remove leading/trailing hyphens
+        $slug = trim($slug, '-');
+        
+        // Limit length
+        if (strlen($slug) > 60) {
+            $slug = substr($slug, 0, 57);
+            $slug = rtrim($slug, '-');
+        }
+        
+        return $slug;
+    }
+    
+    private function shouldIncludeCategory(array $context): bool
+    {
+        // Include category for better hierarchy and keyword targeting
+        return !empty($context['category']) && 
+               !empty($context['deep_categorization']) &&
+               strlen($context['category']) <= 20;
+    }
+    
+    private function shouldIncludeDate(array $context): bool
+    {
+        // Include date for news, blog posts, and time-sensitive content
+        return !empty($context['content_type']) && 
+               in_array($context['content_type'], ['news', 'blog', 'event']);
+    }
+}
+```
+
+### Breadcrumb Implementation
+
+```php
+class BreadcrumbOptimizer
+{
+    public function generateOptimalBreadcrumbs(array $path, array $context = []): array
+    {
+        $breadcrumbs = [];
+        
+        // Always start with home
+        $breadcrumbs[] = [
+            'name' => $context['site_name'] ?? 'Home',
+            'url' => '/',
+            'position' => 1
+        ];
+        
+        $position = 2;
+        
+        // Add category hierarchy
+        if (!empty($path['categories'])) {
+            foreach ($path['categories'] as $category) {
+                $breadcrumbs[] = [
+                    'name' => $category['name'],
+                    'url' => $category['url'],
+                    'position' => $position++
+                ];
+            }
+        }
+        
+        // Add current page (without link)
+        if (!empty($path['current'])) {
+            $breadcrumbs[] = [
+                'name' => $path['current']['name'],
+                'url' => null,
+                'position' => $position
+            ];
+        }
+        
+        return $breadcrumbs;
+    }
+    
+    public function generateBreadcrumbStructuredData(array $breadcrumbs): array
+    {
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => []
+        ];
+        
+        foreach ($breadcrumbs as $breadcrumb) {
+            $item = [
+                '@type' => 'ListItem',
+                'position' => $breadcrumb['position'],
+                'name' => $breadcrumb['name']
+            ];
+            
+            if (!empty($breadcrumb['url'])) {
+                $item['item'] = $breadcrumb['url'];
+            }
+            
+            $schema['itemListElement'][] = $item;
+        }
+        
+        return $schema;
+    }
+}
+```
+
+## Performance and Caching
+
+### Efficient SEO Data Management
+
+```php
+class SeoDataManager
+{
+    private CacheInterface $cache;
+    private int $defaultTtl = 3600;
+    
+    public function __construct(CacheInterface $cache)
+    {
+        $this->cache = $cache;
+    }
+    
+    public function getCachedSeoData(string $url, callable $generator): array
+    {
+        $cacheKey = $this->generateCacheKey($url);
+        
+        $cached = $this->cache->get($cacheKey);
+        if ($cached !== null) {
+            return json_decode($cached, true);
+        }
+        
+        $data = $generator();
+        $this->cache->set($cacheKey, json_encode($data), $this->defaultTtl);
+        
+        return $data;
+    }
+    
+    public function preloadSeoData(array $urls): void
+    {
+        $uncachedUrls = [];
+        
+        // Check which URLs need caching
+        foreach ($urls as $url) {
+            $cacheKey = $this->generateCacheKey($url);
+            if ($this->cache->get($cacheKey) === null) {
+                $uncachedUrls[] = $url;
+            }
+        }
+        
+        // Generate and cache SEO data for uncached URLs
+        foreach ($uncachedUrls as $url) {
+            $this->generateAndCacheSeoData($url);
         }
     }
-    </script>
-</head>
-<body>
-    <h1>{$product['name']}</h1>
-    <p>{$product['description']}</p>
-    <div class=\"price\">\${$product['price']}</div>
-    <button>Add to Cart</button>
-</body>
-</html>";
+    
+    private function generateCacheKey(string $url): string
+    {
+        return 'seo_data_' . md5($url);
+    }
+    
+    private function generateAndCacheSeoData(string $url): void
+    {
+        // This would fetch page content and generate SEO data
+        // Implementation depends on your specific needs
+        
+        $seoData = [
+            'title' => '',
+            'description' => '',
+            'meta_tags' => '',
+            'structured_data' => '',
+            'generated_at' => time()
+        ];
+        
+        $cacheKey = $this->generateCacheKey($url);
+        $this->cache->set($cacheKey, json_encode($seoData), $this->defaultTtl);
     }
 }
-
-// Usage
-$catalog = new ProductCatalog($seoManager);
-
-$catalog->addProduct(
-    'Wireless Mouse',
-    'Ergonomic wireless mouse with precision tracking and long battery life.',
-    29.99,
-    'MOUSE-001'
-);
-
-echo $catalog->renderProduct('MOUSE-001');
 ```
 
-## Testing Your SEO
+## Content Quality Guidelines
 
-### SEO Score Checker
+### Content Analysis and Optimization
 
 ```php
-<?php
-
-function checkSeoScore($content, $seoManager)
+class ContentQualityAnalyzer
 {
-    $analysis = $seoManager->analyze($content);
+    public function analyzeContentQuality(string $content): array
+    {
+        $analysis = [
+            'word_count' => $this->getWordCount($content),
+            'reading_level' => $this->calculateReadingLevel($content),
+            'keyword_density' => $this->analyzeKeywordDensity($content),
+            'heading_structure' => $this->analyzeHeadingStructure($content),
+            'internal_links' => $this->countInternalLinks($content),
+            'external_links' => $this->countExternalLinks($content),
+            'image_optimization' => $this->analyzeImages($content),
+            'recommendations' => []
+        ];
+        
+        $analysis['recommendations'] = $this->generateRecommendations($analysis);
+        
+        return $analysis;
+    }
     
-    echo "SEO Report\n";
-    echo "==========\n";
-    echo "Overall Score: {$analysis['seo_score']}/100\n\n";
+    private function getWordCount(string $content): int
+    {
+        $text = strip_tags($content);
+        return str_word_count($text);
+    }
     
-    // Content analysis
-    echo "Content Analysis:\n";
-    echo "- Word count: {$analysis['word_count']} " . 
-         ($analysis['word_count'] >= 300 ? "✓" : "⚠ (minimum 300 recommended)") . "\n";
-    echo "- Reading time: {$analysis['reading_time']} minutes\n";
-    echo "- Character count: {$analysis['char_count']}\n\n";
+    private function calculateReadingLevel(string $content): array
+    {
+        $text = strip_tags($content);
+        $sentences = preg_split('/[.!?]+/', $text);
+        $words = str_word_count($text);
+        $syllables = $this->countSyllables($text);
+        
+        // Flesch Reading Ease Score
+        $score = 206.835 - (1.015 * ($words / count($sentences))) - (84.6 * ($syllables / $words));
+        
+        return [
+            'score' => round($score, 2),
+            'level' => $this->getReadingLevelDescription($score)
+        ];
+    }
     
-    // Structure analysis
-    echo "Structure Analysis:\n";
-    echo "- Title tags (H1): " . count($analysis['title_tags']) . 
-         (count($analysis['title_tags']) === 1 ? " ✓" : " ⚠ (should be exactly 1)") . "\n";
-    echo "- Total headings: " . count($analysis['headings']) . "\n";
-    echo "- Images: {$analysis['images']['total']}\n";
-    echo "- Images without alt text: {$analysis['images']['without_alt']} " . 
-         ($analysis['images']['without_alt'] === 0 ? "✓" : "⚠") . "\n";
-    echo "- Internal links: {$analysis['links']['internal']}\n";
-    echo "- External links: {$analysis['links']['external']}\n\n";
-    
-    // Recommendations
-    if (!empty($analysis['recommendations'])) {
-        echo "Recommendations:\n";
-        foreach ($analysis['recommendations'] as $recommendation) {
-            echo "- {$recommendation}\n";
+    private function analyzeKeywordDensity(string $content): array
+    {
+        $text = strtolower(strip_tags($content));
+        $words = preg_split('/\W+/', $text);
+        $words = array_filter($words, function($word) {
+            return strlen($word) > 2;
+        });
+        
+        $frequency = array_count_values($words);
+        arsort($frequency);
+        
+        $totalWords = count($words);
+        $density = [];
+        
+        foreach (array_slice($frequency, 0, 10) as $word => $count) {
+            $density[$word] = [
+                'count' => $count,
+                'density' => round(($count / $totalWords) * 100, 2)
+            ];
         }
+        
+        return $density;
+    }
+    
+    private function analyzeHeadingStructure(string $content): array
+    {
+        preg_match_all('/<h([1-6])[^>]*>(.*?)<\/h[1-6]>/i', $content, $matches);
+        
+        $structure = [];
+        for ($i = 0; $i < count($matches[0]); $i++) {
+            $level = (int)$matches[1][$i];
+            $text = strip_tags($matches[2][$i]);
+            
+            $structure[] = [
+                'level' => $level,
+                'text' => $text,
+                'word_count' => str_word_count($text)
+            ];
+        }
+        
+        return $structure;
+    }
+    
+    private function generateRecommendations(array $analysis): array
+    {
+        $recommendations = [];
+        
+        // Word count recommendations
+        if ($analysis['word_count'] < 300) {
+            $recommendations[] = [
+                'type' => 'content_length',
+                'message' => 'Content is too short. Aim for at least 300 words.',
+                'priority' => 'high'
+            ];
+        }
+        
+        // Reading level recommendations
+        if ($analysis['reading_level']['score'] < 30) {
+            $recommendations[] = [
+                'type' => 'reading_level',
+                'message' => 'Content is too complex. Simplify sentences and vocabulary.',
+                'priority' => 'medium'
+            ];
+        }
+        
+        // Keyword density recommendations
+        foreach ($analysis['keyword_density'] as $keyword => $data) {
+            if ($data['density'] > 3) {
+                $recommendations[] = [
+                    'type' => 'keyword_density',
+                    'message' => "Keyword '{$keyword}' density is too high ({$data['density']}%). Consider reducing usage.",
+                    'priority' => 'medium'
+                ];
+            }
+        }
+        
+        return $recommendations;
+    }
+    
+    private function countSyllables(string $text): int
+    {
+        $text = strtolower($text);
+        $text = preg_replace('/[^a-z]/', '', $text);
+        
+        $syllables = 0;
+        $words = explode(' ', $text);
+        
+        foreach ($words as $word) {
+            $syllables += $this->countWordSyllables($word);
+        }
+        
+        return max(1, $syllables);
+    }
+    
+    private function countWordSyllables(string $word): int
+    {
+        $word = strtolower($word);
+        $count = preg_match_all('/[aeiouy]+/', $word);
+        
+        // Adjust for silent e
+        if (substr($word, -1) === 'e') {
+            $count--;
+        }
+        
+        return max(1, $count);
+    }
+    
+    private function getReadingLevelDescription(float $score): string
+    {
+        if ($score >= 90) return 'Very Easy';
+        if ($score >= 80) return 'Easy';
+        if ($score >= 70) return 'Fairly Easy';
+        if ($score >= 60) return 'Standard';
+        if ($score >= 50) return 'Fairly Difficult';
+        if ($score >= 30) return 'Difficult';
+        return 'Very Difficult';
     }
 }
-
-// Test your content
-$testContent = '
-    <h1>Complete Guide to SEO Optimization</h1>
-    <p>Search Engine Optimization is crucial for online success.</p>
-    <h2>On-Page SEO</h2>
-    <p>Focus on content quality and keyword optimization.</p>
-    <img src="seo-chart.jpg" alt="SEO performance chart">
-    <h2>Technical SEO</h2>
-    <p>Ensure fast loading times and mobile responsiveness.</p>
-    <a href="https://example.com">External SEO resource</a>
-';
-
-checkSeoScore($testContent, $seoManager);
 ```
 
-**Output:**
-```
-SEO Report
-==========
-Overall Score: 78/100
+## Mobile and Core Web Vitals
 
-Content Analysis:
-- Word count: 45 ⚠ (minimum 300 recommended)
-- Reading time: 1 minutes
-- Character count: 287
-
-Structure Analysis:
-- Title tags (H1): 1 ✓
-- Total headings: 3
-- Images: 1
-- Images without alt text: 0 ✓
-- Internal links: 0
-- External links: 1
-
-Recommendations:
-- Increase content length to at least 300 words
-- Add more internal links to related content
-- Consider adding more detailed descriptions
-```
-
-## Common Use Cases
-
-### Blog Post SEO
+### Mobile SEO Optimization
 
 ```php
-<?php
-
-// Article content
-$article = '
-    <h1>How to Start a Vegetable Garden</h1>
-    <p>Growing your own vegetables is rewarding and provides fresh, healthy food for your family.</p>
-    
-    <h2>Choosing the Right Location</h2>
-    <p>Select a spot with 6-8 hours of direct sunlight daily.</p>
-    
-    <h2>Preparing the Soil</h2>
-    <p>Test soil pH and add compost for optimal growing conditions.</p>
-    
-    <h2>Selecting Vegetables</h2>
-    <p>Start with easy-to-grow varieties like tomatoes, lettuce, and carrots.</p>
-';
-
-$analysis = $seoManager->analyze($article);
-
-echo "Blog Post SEO:\n";
-echo "Title: " . $seoManager->generateTitle($analysis) . "\n";
-echo "Description: " . $seoManager->generateDescription($analysis) . "\n";
-echo "Keywords: " . implode(', ', $seoManager->generateKeywords($analysis)) . "\n";
-```
-
-### Landing Page SEO
-
-```php
-<?php
-
-// Landing page content
-$landingPage = '
-    <h1>Professional Web Design Services</h1>
-    <p>Transform your business with custom web design that converts visitors into customers.</p>
-    
-    <h2>Our Services</h2>
-    <ul>
-        <li>Custom website design</li>
-        <li>Mobile-responsive development</li>
-        <li>SEO optimization</li>
-        <li>E-commerce solutions</li>
-    </ul>
-    
-    <h2>Why Choose Us</h2>
-    <p>10+ years experience, 500+ satisfied clients, 24/7 support.</p>
-    
-    <h2>Get Started Today</h2>
-    <p>Contact us for a free consultation and quote.</p>
-';
-
-$analysis = $seoManager->analyze($landingPage);
-
-echo "Landing Page SEO:\n";
-echo "Title: " . $seoManager->generateTitle($analysis, [
-    'include_brand' => true,
-    'brand_name' => 'WebCraft',
-]) . "\n";
-echo "Description: " . $seoManager->generateDescription($analysis, [
-    'call_to_action' => true,
-    'style' => 'benefit-focused',
-]) . "\n";
-```
-
-### E-commerce Category Page
-
-```php
-<?php
-
-// Category page content
-$categoryPage = '
-    <h1>Men\'s Running Shoes</h1>
-    <p>Discover our collection of high-performance running shoes designed for comfort and durability.</p>
-    
-    <h2>Featured Brands</h2>
-    <p>Nike, Adidas, New Balance, ASICS, Brooks</p>
-    
-    <h2>Shop by Type</h2>
-    <ul>
-        <li>Road running shoes</li>
-        <li>Trail running shoes</li>
-        <li>Marathon shoes</li>
-        <li>Cross-training shoes</li>
-    </ul>
-    
-    <h2>Size Guide</h2>
-    <p>Find your perfect fit with our comprehensive sizing chart.</p>
-';
-
-$analysis = $seoManager->analyze($categoryPage);
-
-echo "Category Page SEO:\n";
-echo "Title: " . $seoManager->generateTitle($analysis, [
-    'include_brand' => true,
-    'brand_name' => 'SportShop',
-]) . "\n";
-echo "Description: " . $seoManager->generateDescription($analysis, [
-    'style' => 'feature-focused',
-]) . "\n";
-```
-
-## Tips for Better Results
-
-### Content Quality Tips
-
-1. **Minimum Word Count**: Aim for at least 300 words for better SEO
-2. **Clear Structure**: Use proper heading hierarchy (H1, H2, H3)
-3. **Alt Text**: Always include alt text for images
-4. **Internal Links**: Link to related content on your site
-5. **External Links**: Link to authoritative external sources
-
-### Title Optimization
-
-```php
-<?php
-
-// Good title examples
-$goodTitles = [
-    'How to Bake Perfect Chocolate Chip Cookies',
-    '10 Essential Tips for Remote Work Success',
-    'Complete Guide to WordPress SEO in 2024',
-    'Best Running Shoes for Marathon Training',
-];
-
-// Generate optimized titles
-foreach ($goodTitles as $title) {
-    $content = "<h1>{$title}</h1><p>Content about {$title}...</p>";
-    $analysis = $seoManager->analyze($content);
-    $optimized = $seoManager->generateTitle($analysis, ['max_length' => 60]);
-    echo "Original: {$title}\n";
-    echo "Optimized: {$optimized}\n\n";
-}
-```
-
-### Description Best Practices
-
-```php
-<?php
-
-function generateOptimizedDescription($content, $seoManager)
+class MobileSeoOptimizer
 {
-    $analysis = $seoManager->analyze($content);
+    public function optimizeForMobile(array $seoData): array
+    {
+        return [
+            'viewport_meta' => $this->generateViewportMeta(),
+            'mobile_title' => $this->optimizeMobileTitle($seoData['title']),
+            'mobile_description' => $this->optimizeMobileDescription($seoData['description']),
+            'amp_tags' => $this->generateAmpTags($seoData),
+            'touch_icons' => $this->generateTouchIcons(),
+            'performance_hints' => $this->generatePerformanceHints()
+        ];
+    }
     
-    return $seoManager->generateDescription($analysis, [
-        'max_length' => 155,  // Leave room for search engines
-        'call_to_action' => true,
-        'include_keywords' => true,
-    ]);
+    private function generateViewportMeta(): string
+    {
+        return '<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">';
+    }
+    
+    private function optimizeMobileTitle(string $title): string
+    {
+        // Mobile titles should be shorter (around 50 characters)
+        if (strlen($title) > 50) {
+            $truncated = substr($title, 0, 47);
+            $lastSpace = strrpos($truncated, ' ');
+            
+            if ($lastSpace !== false && $lastSpace > 35) {
+                return substr($truncated, 0, $lastSpace) . '...';
+            }
+            
+            return $truncated . '...';
+        }
+        
+        return $title;
+    }
+    
+    private function optimizeMobileDescription(string $description): string
+    {
+        // Mobile descriptions should be around 120 characters
+        if (strlen($description) > 120) {
+            $truncated = substr($description, 0, 117);
+            $lastSpace = strrpos($truncated, ' ');
+            
+            if ($lastSpace !== false && $lastSpace > 100) {
+                return substr($truncated, 0, $lastSpace) . '...';
+            }
+            
+            return $truncated . '...';
+        }
+        
+        return $description;
+    }
+    
+    private function generateAmpTags(array $seoData): array
+    {
+        if (empty($seoData['amp_url'])) {
+            return [];
+        }
+        
+        return [
+            'amp_link' => '<link rel="amphtml" href="' . $seoData['amp_url'] . '">',
+            'canonical_from_amp' => '<link rel="canonical" href="' . $seoData['canonical_url'] . '">'
+        ];
+    }
+    
+    private function generateTouchIcons(): array
+    {
+        return [
+            '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">',
+            '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">',
+            '<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">',
+            '<link rel="manifest" href="/site.webmanifest">',
+            '<meta name="theme-color" content="#ffffff">'
+        ];
+    }
+    
+    private function generatePerformanceHints(): array
+    {
+        return [
+            '<link rel="preconnect" href="https://fonts.googleapis.com">',
+            '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+            '<link rel="dns-prefetch" href="//cdn.example.com">',
+            '<meta name="format-detection" content="telephone=no">'
+        ];
+    }
 }
-
-// Example usage
-$content = '<h1>Healthy Breakfast Recipes</h1><p>Start your day right with nutritious and delicious breakfast options.</p>';
-$description = generateOptimizedDescription($content, $seoManager);
-echo "Optimized description: {$description}\n";
-echo "Length: " . strlen($description) . " characters\n";
 ```
 
-## Next Steps
-
-Now that you've learned the basics, explore more advanced features:
-
-- **[AI Integration](AI-Integration)** - Add AI for smarter SEO generation
-- **[Laravel Examples](Laravel-Examples)** - Use with Laravel framework
-- **[Symfony Examples](Symfony-Examples)** - Use with Symfony framework
-- **[Plain PHP Examples](Plain-PHP-Examples)** - Advanced plain PHP usage
-- **[Configuration Guide](Configuration)** - Detailed configuration options
+Following these best practices will help ensure your SEO implementation is effective, maintainable, and aligned with current search engine guidelines and user expectations.
