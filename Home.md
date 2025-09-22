@@ -78,9 +78,9 @@ This documentation is organized into the following sections:
 - **[Content Analysis](Content-Analysis)** - Understanding content analysis features
 
 ### Framework Integration
-- **[Laravel Integration](Laravel-Integration)** - Complete Laravel setup and usage
-- **[Symfony Integration](Symfony-Integration)** - Complete Symfony bundle integration
-- **[Plain PHP Usage](Plain-PHP-Usage)** - Using the package without frameworks
+- **[Laravel Examples](Laravel-Examples)** - Complete Laravel setup and usage
+- **[Symfony Examples](Symfony-Examples)** - Complete Symfony bundle integration
+- **[Plain PHP Examples](Plain-PHP-Examples)** - Using the package without frameworks
 
 ### Advanced Topics
 - **[Meta Tags Reference](Meta-Tags-Reference)** - Complete meta tags documentation
@@ -179,7 +179,7 @@ Pluggable AI integrations:
 
 ## 🤝 Contributing
 
-We welcome contributions! Please see our [Contributing Guide](../blog/master/CONTRIBUTING.md) for details on:
+We welcome contributions! Please see our [Contributing Guide](../CONTRIBUTING.md) for details on:
 - Code standards and guidelines
 - Testing requirements
 - Pull request process
@@ -187,7 +187,7 @@ We welcome contributions! Please see our [Contributing Guide](../blog/master/CON
 
 ## 📄 License
 
-This package is open-sourced software licensed under the [MIT License](../blog/master/LICENSE.md).
+This package is open-sourced software licensed under the [MIT License](../LICENSE.md).
 
 ## 🆘 Support
 
@@ -200,7 +200,7 @@ This package is open-sourced software licensed under the [MIT License](../blog/m
 Ready to get started? Here are some suggested next steps:
 
 1. **[Configuration](Configuration)** - Set up your configuration
-2. **[Framework Integration](Laravel-Integration)** - Integrate with your framework
+2. **[Laravel Examples](Laravel-Examples)** - Integrate with your framework
 3. **[AI Integration](AI-Integration)** - Configure AI providers
 4. **[Basic Examples](Basic-Examples)** - Try some examples
 
