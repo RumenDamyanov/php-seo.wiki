@@ -8,8 +8,8 @@ The PHP-SEO package provides automated SEO optimization capabilities with AI-pow
 
 ### Key Features
 
-- ✅ **Framework Agnostic**: Works with any PHP 8.2+ application
-- ✅ **AI-Powered**: Multiple AI provider support (OpenAI, Anthropic, Google, Ollama)
+- ✅ **Framework Agnostic**: Works with any PHP 8.3+ application
+- ✅ **AI-Powered**: OpenAI, Anthropic, Google, xAI, and Ollama
 - ✅ **Manual Fallback**: Pattern-based generation when AI is unavailable
 - ✅ **Laravel Integration**: Native service provider, facade, and middleware
 - ✅ **Symfony Integration**: Complete bundle with Twig extensions and event listeners
@@ -29,9 +29,9 @@ composer require rumenx/php-seo
 
 ### Requirements
 
-- PHP 8.2 or higher
+- PHP 8.3 or higher
 - Composer for dependency management
-- Optional: Laravel 10+ or Symfony 6+ for framework integration
+- Optional: Laravel 12+ or Symfony 7+ for framework integration
 
 ## 🚀 Quick Start
 
@@ -160,7 +160,7 @@ Pluggable AI integrations:
 - Extensive test coverage (100% goal)
 
 ### Developer-Friendly
-- Modern PHP 8.2+ with strict typing
+- Modern PHP 8.3+ with strict typing
 - PSR-4 autoloading and PSR-12 coding standards
 - Comprehensive documentation and examples
 - IDE-friendly with full type hints
@@ -179,7 +179,7 @@ Pluggable AI integrations:
 
 ## 🤝 Contributing
 
-We welcome contributions! Please see our [Contributing Guide](../blob/master/CONTRIBUTING.md) for details on:
+We welcome contributions! Please see our [Contributing Guide](https://github.com/RumenDamyanov/php-seo/blob/master/CONTRIBUTING.md) for details on:
 - Code standards and guidelines
 - Testing requirements
 - Pull request process
@@ -187,7 +187,7 @@ We welcome contributions! Please see our [Contributing Guide](../blob/master/CON
 
 ## 📄 License
 
-This package is open-sourced software licensed under the [MIT License](../blob/master/LICENSE.md).
+This package is open-sourced software licensed under the [MIT License](https://github.com/RumenDamyanov/php-seo/blob/master/LICENSE.md).
 
 ## 🆘 Support
 

@@ -36,7 +36,7 @@ The configuration system supports multiple ways to configure the package:
 ```php
 'ai' => [
     'provider' => 'openai',           // Primary AI provider
-    'model' => 'gpt-4-turbo-preview', // Model to use
+    'model' => 'gpt-5.4-mini', // Model to use
     'api_key' => 'your-api-key',      // API key for the provider
     'api_url' => null,                // Custom API URL (for local providers)
     'timeout' => 30,                  // Request timeout in seconds
@@ -60,7 +60,7 @@ The configuration system supports multiple ways to configure the package:
 'ai' => [
     'provider' => 'openai',
     'api_key' => env('OPENAI_API_KEY'),
-    'model' => 'gpt-4-turbo-preview', // or 'gpt-3.5-turbo', 'gpt-4'
+    'model' => 'gpt-5.4-mini', // or 'gpt-3.5-turbo', 'gpt-4'
 ]
 ```
 
@@ -69,7 +69,7 @@ The configuration system supports multiple ways to configure the package:
 'ai' => [
     'provider' => 'anthropic',
     'api_key' => env('ANTHROPIC_API_KEY'),
-    'model' => 'claude-3-sonnet-20240229',
+    'model' => 'claude-haiku-4-5',
 ]
 ```
 
@@ -78,7 +78,7 @@ The configuration system supports multiple ways to configure the package:
 'ai' => [
     'provider' => 'google',
     'api_key' => env('GOOGLE_API_KEY'),
-    'model' => 'gemini-pro',
+    'model' => 'gemini-3.5-flash-lite',
 ]
 ```
 
@@ -276,7 +276,7 @@ SEO_CACHE_TTL=3600
 # AI Provider
 SEO_AI_PROVIDER=openai
 SEO_AI_API_KEY=your-api-key-here
-SEO_AI_MODEL=gpt-4-turbo-preview
+SEO_AI_MODEL=gpt-5.4-mini
 
 # Title settings
 SEO_TITLE_PATTERN="{title} | {site_name}"
@@ -325,7 +325,7 @@ $config = new SeoConfig([
     'ai' => [
         'provider' => 'openai',
         'api_key' => $_ENV['OPENAI_API_KEY'],
-        'model' => 'gpt-4-turbo-preview',
+        'model' => 'gpt-5.4-mini',
     ],
     'title' => [
         'pattern' => '{title} | {site_name}',
@@ -386,7 +386,7 @@ $config->set('ai.provider', 'anthropic');
 // Merge new configuration
 $config->merge([
     'description' => ['max_length' => 150],
-    'ai' => ['model' => 'claude-3-sonnet'],
+    'ai' => ['model' => 'claude-haiku-4-5'],
 ]);
 
 // Create new instance with modifications

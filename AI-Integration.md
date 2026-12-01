@@ -76,7 +76,7 @@ $config = new SeoConfig([
     'providers' => [
         'openai' => [
             'api_key' => $_ENV['OPENAI_API_KEY'],
-            'model' => 'gpt-3.5-turbo',        // or 'gpt-4', 'gpt-4-turbo'
+            'model' => 'gpt-5.4-mini',        // also gpt-5.4, gpt-4o, gpt-4o-mini
             'base_url' => 'https://api.openai.com/v1',
             'timeout' => 30,
         ],
@@ -86,11 +86,12 @@ $config = new SeoConfig([
 
 ### Available Models
 
-| Model | Use Case | Cost | Speed |
-|-------|----------|------|-------|
-| `gpt-3.5-turbo` | General use, cost-effective | Low | Fast |
-| `gpt-4` | High quality, complex content | High | Slow |
-| `gpt-4-turbo` | Balance of quality and speed | Medium | Medium |
+| Model | Use Case |
+|-------|----------|
+| `gpt-5.4-mini` | Default. Titles and descriptions |
+| `gpt-5.4` | Higher quality |
+| `gpt-4o` | Previous generation, still accepted |
+| `gpt-4o-mini` | Previous generation, still accepted |
 
 ### Example Usage
 
@@ -130,7 +131,7 @@ $config = new SeoConfig([
     'providers' => [
         'anthropic' => [
             'api_key' => $_ENV['ANTHROPIC_API_KEY'],
-            'model' => 'claude-3-sonnet-20240229',
+            'model' => 'claude-haiku-4-5',
             'base_url' => 'https://api.anthropic.com/v1',
             'timeout' => 30,
         ],
@@ -140,11 +141,12 @@ $config = new SeoConfig([
 
 ### Available Models
 
-| Model | Use Case | Context Window |
-|-------|----------|----------------|
-| `claude-3-haiku-20240307` | Fast, simple tasks | 200K tokens |
-| `claude-3-sonnet-20240229` | Balanced performance | 200K tokens |
-| `claude-3-opus-20240229` | Complex, high-quality tasks | 200K tokens |
+| Model | Use Case |
+|-------|----------|
+| `claude-haiku-4-5` | Default. Fast SEO snippets |
+| `claude-sonnet-5` | Speed and quality |
+| `claude-opus-5` | Complex work |
+| `claude-3-5-sonnet-20241022` | Previous generation, still accepted |
 
 ### Example Usage
 
@@ -173,8 +175,8 @@ $config = new SeoConfig([
     'providers' => [
         'google' => [
             'api_key' => $_ENV['GOOGLE_API_KEY'],
-            'model' => 'gemini-pro',
-            'base_url' => 'https://generativelanguage.googleapis.com/v1',
+            'model' => 'gemini-3.5-flash-lite',
+            'base_url' => 'https://generativelanguage.googleapis.com/v1beta',
             'timeout' => 30,
         ],
     ],
@@ -183,10 +185,12 @@ $config = new SeoConfig([
 
 ### Available Models
 
-| Model | Use Case | Features |
-|-------|----------|----------|
-| `gemini-pro` | Text generation | Fast, cost-effective |
-| `gemini-pro-vision` | Text + Image analysis | Multimodal capabilities |
+| Model | Use Case |
+|-------|----------|
+| `gemini-3.5-flash-lite` | Default. Fast SEO snippets |
+| `gemini-3.8-flash` | Current flash model |
+| `gemini-2.5-pro` | Higher quality |
+| `gemini-pro` | Older name, still accepted |
 
 ### Example Usage
 
@@ -277,7 +281,7 @@ $config = new SeoConfig([
         ],
         'anthropic' => [
             'api_key' => $_ENV['ANTHROPIC_API_KEY'],
-            'model' => 'claude-3-sonnet-20240229',
+            'model' => 'claude-haiku-4-5',
         ],
         'google' => [
             'api_key' => $_ENV['GOOGLE_API_KEY'],
