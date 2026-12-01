@@ -1,16 +1,28 @@
-[Home](Home)
+## 🔍 php-seo
 
-[AI Integration](AI-Integration)
-[Advanced Examples](Advanced-Examples)
-[Basic Examples](Basic-Examples)
-[Best Practices](Best-Practices)
-[Content Analysis](Content-Analysis)
-[Laravel Examples](Laravel-Examples)
-[Meta Tags Reference](Meta-Tags-Reference)
-[Performance Optimization](Performance-Optimization)
-[Plain PHP Examples](Plain-PHP-Examples)
-[Structured Data](Structured-Data)
-[Symfony Examples](Symfony-Examples)
-[Testing](Testing)
-[Troubleshooting](Troubleshooting)
-[Configuration](configuration)
+### 🚀 Getting started
+
+- 🏠 [Home](Home)
+- ⚙️ [Configuration](configuration)
+- ⚡ [Basic Examples](Basic-Examples)
+- 🤖 [AI Integration](AI-Integration)
+
+### ✨ Features
+
+- 🔎 [Content Analysis](Content-Analysis)
+- 🏷️ [Meta Tags](Meta-Tags-Reference)
+- 🧱 [Structured Data](Structured-Data)
+- 🚀 [Performance](Performance-Optimization)
+
+### 🔌 Frameworks
+
+- 🔺 [Laravel](Laravel-Examples)
+- 🎼 [Symfony](Symfony-Examples)
+- 🐘 [Plain PHP](Plain-PHP-Examples)
+
+### 🛠️ Project
+
+- 🎯 [Advanced Examples](Advanced-Examples)
+- ✅ [Best Practices](Best-Practices)
+- 🧪 [Testing](Testing)
+- 🩺 [Troubleshooting](Troubleshooting)

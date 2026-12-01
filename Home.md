@@ -1,6 +1,6 @@
-# PHP-SEO Package Documentation
+# 🔍 php-seo
 
-Welcome to the comprehensive documentation for the **PHP-SEO** package - a powerful, framework-agnostic SEO optimization library for modern PHP applications.
+A framework-agnostic PHP package for titles, descriptions, meta tags, and structured data. It runs on PHP 8.3 or newer, with or without an AI provider.
 
 ## 🎯 Overview
 
@@ -68,31 +68,29 @@ $htmlOutput = $seoManager->renderMetaTags($metaTags);
 echo $htmlOutput;
 ```
 
-## 📚 Documentation Structure
+## 📚 Documentation
 
-This documentation is organized into the following sections:
+### 🚀 Getting started
+- ⚙️ **[Configuration](configuration)** — Options and defaults
+- ⚡ **[Basic Examples](Basic-Examples)** — A first title and description
+- 🤖 **[AI Integration](AI-Integration)** — OpenAI, Anthropic, Google, xAI, and Ollama
 
-### Core Documentation
-- **[Configuration](Configuration)** - Complete configuration reference and options
-- **[AI Integration](AI-Integration)** - Setting up and using AI providers
-- **[Content Analysis](Content-Analysis)** - Understanding content analysis features
+### ✨ Features
+- 🔎 **[Content Analysis](Content-Analysis)** — Headings, images, links, and keywords
+- 🏷️ **[Meta Tags](Meta-Tags-Reference)** — The tags the package can render
+- 🧱 **[Structured Data](Structured-Data)** — Schema.org output
+- 🚀 **[Performance](Performance-Optimization)** — Cache and rate limits
 
-### Framework Integration
-- **[Laravel Examples](Laravel-Examples)** - Complete Laravel setup and usage
-- **[Symfony Examples](Symfony-Examples)** - Complete Symfony bundle integration
-- **[Plain PHP Examples](Plain-PHP-Examples)** - Using the package without frameworks
+### 🔌 Frameworks
+- 🔺 **[Laravel](Laravel-Examples)** — Provider, facade, and middleware
+- 🎼 **[Symfony](Symfony-Examples)** — Bundle and Twig
+- 🐘 **[Plain PHP](Plain-PHP-Examples)** — No framework required
 
-### Advanced Topics
-- **[Meta Tags Reference](Meta-Tags-Reference)** - Complete meta tags documentation
-- **[Structured Data](Structured-Data)** - Schema.org integration and examples
-- **[Performance Optimization](Performance-Optimization)** - Caching and performance tips
-- **[Testing](Testing)** - Testing your SEO implementation
-- **[Troubleshooting](Troubleshooting)** - Common issues and solutions
-
-### Examples and Tutorials
-- **[Basic Examples](Basic-Examples)** - Simple usage examples
-- **[Advanced Examples](Advanced-Examples)** - Complex implementation scenarios
-- **[Best Practices](Best-Practices)** - SEO and implementation best practices
+### 🛠️ Project
+- 🎯 **[Advanced Examples](Advanced-Examples)** — Longer setups
+- ✅ **[Best Practices](Best-Practices)** — What to configure first
+- 🧪 **[Testing](Testing)** — How the package is tested
+- 🩺 **[Troubleshooting](Troubleshooting)** — Missing tags and provider errors
 
 ## 🎨 Package Architecture
 
@@ -146,10 +144,11 @@ Specialized classes for generating:
 
 ### AI Providers
 Pluggable AI integrations:
-- OpenAI (GPT models)
-- Anthropic (Claude models)
-- Google (Gemini models)
-- Ollama (Local models)
+- OpenAI
+- Anthropic
+- Google
+- xAI
+- Ollama
 
 ## 🌟 Why Choose PHP-SEO?
 
@@ -199,10 +198,10 @@ This package is open-sourced software licensed under the [MIT License](https://g
 
 Ready to get started? Here are some suggested next steps:
 
-1. **[Configuration](Configuration)** - Set up your configuration
-2. **[Laravel Examples](Laravel-Examples)** - Integrate with your framework
-3. **[AI Integration](AI-Integration)** - Configure AI providers
-4. **[Basic Examples](Basic-Examples)** - Try some examples
+1. ⚙️ **[Configuration](configuration)** — Set the options
+2. 🔺 **[Laravel](Laravel-Examples)** — Wire it into a framework
+3. 🤖 **[AI Integration](AI-Integration)** — Choose a provider
+4. ⚡ **[Basic Examples](Basic-Examples)** — Generate a title and description
 
 ---
 
